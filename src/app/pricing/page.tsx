@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import Link from 'next/link';
 import { Check, ArrowRight, HelpCircle, ChevronDown, Sparkles } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import AgentButtons from '@/components/agent-buttons';
+import { plans, type Plan } from '@/data/agents';
 
 /* ── Pricing Card ── */
 const PricingCard = ({
@@ -11,7 +12,7 @@ const PricingCard = ({
   isPopular,
   index,
 }: {
-  plan: { name: string; description: string; price: string; features: string[] };
+  plan: Plan;
   isPopular: boolean;
   index: number;
 }) => {
@@ -75,8 +76,8 @@ const PricingCard = ({
         </ul>
 
         {/* CTA */}
-        <Link
-          href="/register"
+        <a
+          href="#connect"
           className={`w-full flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all hover:scale-105 ${
             isPopular
               ? 'bg-accent-copper hover:bg-accent-copper/90 text-white glow-primary'
@@ -85,61 +86,17 @@ const PricingCard = ({
         >
           Get Started
           <ArrowRight className="w-4 h-4" />
-        </Link>
+        </a>
       </div>
     </div>
   );
 };
 
-const plans = [
-  {
-    name: 'Basic',
-    description: 'Perfect for occasional travelers',
-    price: '0',
-    features: [
-      'Track single flight in real-time',
-      'Basic flight status updates',
-      'Email notifications',
-      'Weather updates at destination',
-      'Basic gate information',
-    ],
-  },
-  {
-    name: 'Pro',
-    description: 'For frequent flyers',
-    price: '5',
-    features: [
-      'Everything in Basic, plus:',
-      'Track up to 3 connecting flights',
-      'AI voice calls for critical updates',
-      'Smart connection assistance',
-      'Interactive terminal maps',
-      'Turn-by-turn terminal navigation',
-      'Real-time walking times to gates',
-      'Priority customer support',
-    ],
-  },
-  {
-    name: 'Business',
-    description: 'For teams and organizations',
-    price: '10',
-    features: [
-      'Everything in Pro, plus:',
-      'Unlimited flight tracking',
-      'Automatic rebooking suggestions',
-      'Fast-track security booking',
-      'Hotel arrangements during delays',
-      'Expense tracking for disruptions',
-      '24/7 dedicated support',
-    ],
-  },
-];
-
 const faqs = [
-  { q: 'Can I switch plans anytime?', a: 'Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately.' },
-  { q: 'Is there a free trial?', a: 'Yes! You can try our Pro plan free for 14 days. No credit card required.' },
-  { q: 'What payment methods do you accept?', a: 'We accept all major credit cards, PayPal, and Apple Pay.' },
-  { q: 'How does the AI voice calling work?', a: "Our AI makes proactive calls for critical updates about your flight, such as gate changes or delays. It's like having a personal travel assistant." },
+  { q: 'Which assistants does BoardAndGo work with?', a: 'ChatGPT, Claude, Gemini and Grok. BoardAndGo connects as an MCP server, so your assistant can call it directly when you ask about a flight.' },
+  { q: 'Is there a free plan?', a: 'No. Plans start at $1 a month.' },
+  { q: 'Can I switch plans anytime?', a: 'Yes, you can upgrade or downgrade at any time. Changes take effect immediately.' },
+  { q: 'Where does the data come from?', a: 'Schedules, gates and delays come from airline and airport sources, live positions from ADS-B receivers, and weather from NOAA. If a source has not reported something, your agent is told it is unknown rather than given a guess.' },
 ];
 
 /* ── FAQ Item ── */
@@ -179,14 +136,14 @@ export default function PricingPage() {
         <div ref={heroRef} className="scroll-reveal max-w-6xl mx-auto px-5 text-center space-y-6">
           <div className="inline-flex items-center gap-2 glass-card rounded-full px-4 py-1.5 text-xs font-medium text-accent-copper">
             <Sparkles className="w-3.5 h-3.5" />
-            14-day free trial
+            Built for AI agents
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-text-primary leading-tight">
-            Simple Pricing,
-            <span className="gradient-text block mt-2">Peace of Mind</span>
+            Flight Data
+            <span className="gradient-text block mt-2">For Your AI Agent</span>
           </h1>
           <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-            Choose the perfect plan for your journey. All plans include our core flight tracking technology.
+            Plug BoardAndGo into the assistant you already use. Every plan includes live flight tracking and status.
           </p>
         </div>
       </section>
@@ -199,6 +156,17 @@ export default function PricingPage() {
               <PricingCard key={plan.name} plan={plan} isPopular={i === 1} index={i} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ═══ Connect ═══ */}
+      <section id="connect" className="py-12 md:py-20 scroll-mt-24">
+        <div className="max-w-5xl mx-auto px-5">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-bold text-text-primary">Add BoardAndGo to your agent</h2>
+            <p className="text-text-secondary mt-3">Pick your assistant, sign in, and choose a plan.</p>
+          </div>
+          <AgentButtons />
         </div>
       </section>
 
