@@ -1,83 +1,79 @@
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Radio, Clock } from 'lucide-react';
-import { LogoStrip } from '@/components/logo-strip';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { Connect } from '@/components/connect';
 import { Plans } from '@/components/plans';
 import { PlatformDemo } from '@/components/platform-demo';
-import { tools } from '@/content/site';
+import { platforms } from '@/content/site';
 
-const proof = [
-  { icon: ShieldCheck, title: 'Nothing invented', text: 'No published gate means "unknown", never a guess.' },
-  { icon: Radio, title: 'Live, with sources', text: 'Every answer says where it came from and how fresh it is.' },
-  { icon: Clock, title: 'Times kept straight', text: 'Scheduled, estimated and actual never blur together.' },
+const examples = [
+  { q: 'Is BA117 on time?', a: 'On time. Terminal 5, gate B43, departs 08:20.' },
+  { q: 'When should I leave for the airport?', a: 'Leave by 05:05. That covers your drive, bag drop and security for an international flight.' },
+  { q: 'What’s landing at JFK in the next hour?', a: '14 arrivals. Next is Delta 403 from Los Angeles at 10:42, Terminal 4.' },
+  { q: 'Why is my flight delayed?', a: 'Fog at San Francisco. A ground delay is holding departures about 45 minutes.' },
+];
+
+const trust = [
+  { title: 'Nothing made up', text: 'If an airline hasn’t published a gate, your assistant says so. It never guesses.' },
+  { title: 'Live, with sources', text: 'Every answer comes from airline, airport and radar data, with how fresh it is.' },
+  { title: 'Times kept straight', text: 'Scheduled, estimated and actual times are never mixed up.' },
 ];
 
 export default function HomePage() {
-  const highlights = tools.slice(0, 6);
   return (
     <>
-      <section className="relative pt-12 md:pt-20 pb-14 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-5 grid lg:grid-cols-[1fr_1.1fr] gap-12 items-center">
-          <div className="space-y-6 text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 glass-card rounded-full px-4 py-1.5 text-xs font-semibold text-accent-copper">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-copper animate-pulse" />
-              Flight data for AI assistants
+      <section className="pt-16 md:pt-24 pb-10">
+        <div className="max-w-4xl mx-auto px-5 text-center">
+          <p className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white pl-2 pr-4 h-9 text-sm text-text-secondary">
+            <span className="flex -space-x-1.5">
+              {platforms.map((p) => (
+                <span key={p.id} className="w-6 h-6 rounded-full bg-white border border-border-subtle flex items-center justify-center">
+                  <Image src={p.logo} alt="" width={14} height={14} />
+                </span>
+              ))}
             </span>
-            <h1 className="text-[2.6rem] sm:text-6xl font-bold leading-[1.02] tracking-tight text-text-primary">
-              Live flight data
-              <span className="gradient-text block">for your AI agent</span>
-            </h1>
-            <p className="text-lg text-text-secondary max-w-md mx-auto lg:mx-0">
-              Add BoardAndGo to ChatGPT, Claude, Gemini or Grok. Ask about any flight and get the real gate, delay and leave-by time.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-              <Link href="#connect" className="inline-flex items-center justify-center gap-2 bg-accent-copper text-white px-7 py-3.5 rounded-full font-semibold text-sm hover:bg-accent-copper/90 transition-colors glow-primary">
-                Add to your agent
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link href="/pricing" className="inline-flex items-center justify-center gap-2 bg-white/70 border border-border-subtle text-text-primary px-7 py-3.5 rounded-full font-semibold text-sm hover:border-accent-copper/40 transition-colors">
-                From $1 a month
-              </Link>
-            </div>
+            Works in ChatGPT, Claude, Gemini and Grok
+          </p>
+          <h1 className="mt-8 text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.02] text-text-primary">
+            Live flight answers,
+            <br />
+            <span className="gradient-text">right in your assistant.</span>
+          </h1>
+          <p className="mt-6 text-lg md:text-xl text-text-secondary max-w-2xl mx-auto">
+            Ask about any flight and get the real gate, delay and the time you should leave. No apps to check, no tabs to juggle.
+          </p>
+          <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href="#connect" className="inline-flex items-center justify-center gap-2 bg-text-primary text-white px-6 h-12 rounded-full font-medium hover:bg-black transition-colors">
+              Add to your assistant <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link href="/pricing" className="inline-flex items-center justify-center px-6 h-12 rounded-full font-medium text-text-primary border border-border-subtle bg-white hover:border-text-primary/30 transition-colors">
+              Plans from $1
+            </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="pb-12">
+        <div className="max-w-5xl mx-auto px-5">
           <PlatformDemo />
         </div>
       </section>
 
-      <section className="py-10">
+      <section className="py-24">
         <div className="max-w-6xl mx-auto px-5">
-          <LogoStrip />
-        </div>
-      </section>
-
-      <section className="my-10 md:my-16 bg-[#12151C] text-white">
-        <div className="max-w-6xl mx-auto px-5 py-16 md:py-24">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E0763A] mb-3">Nine tools</p>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight max-w-xl">Everything a traveller asks about.</h2>
-            </div>
-            <Link href="/features" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E0763A] hover:underline">
-              See all nine
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+          <div className="max-w-2xl mb-12">
+            <h2 className="text-4xl md:text-5xl font-semibold text-text-primary">
+              Just <span className="gradient-text">ask</span>
+            </h2>
+            <p className="text-lg text-text-secondary mt-4">Talk to your assistant the way you would to a friend who works at the airport.</p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 rounded-2xl overflow-hidden">
-            {highlights.map((t) => (
-              <div key={t.name} className="bg-[#12151C] p-6 hover:bg-[#181C25] transition-colors">
-                <p className="font-mono text-xs text-[#E0763A] mb-3">{t.name}</p>
-                <h3 className="font-semibold text-lg mb-1.5">{t.title}</h3>
-                <p className="text-sm text-white/60">{t.summary}</p>
-              </div>
-            ))}
-          </div>
-          <div className="grid md:grid-cols-3 gap-8 mt-14">
-            {proof.map((p) => (
-              <div key={p.title} className="flex gap-3">
-                <p.icon className="w-5 h-5 text-[#E0763A] shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold mb-1">{p.title}</h3>
-                  <p className="text-sm text-white/60">{p.text}</p>
+          <div className="grid md:grid-cols-2 gap-4">
+            {examples.map((e) => (
+              <div key={e.q} className="rounded-3xl bg-white border border-border-subtle p-6 space-y-4">
+                <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-bg-secondary px-4 py-2.5 text-text-primary">{e.q}</p>
+                <div className="flex gap-3 items-start">
+                  <Image src="/logo.png" alt="" width={28} height={28} className="w-7 h-auto mt-0.5" />
+                  <p className="text-text-primary leading-relaxed">{e.a}</p>
                 </div>
               </div>
             ))}
@@ -87,11 +83,24 @@ export default function HomePage() {
 
       <Connect />
 
-      <section className="py-16 md:py-24">
+      <section className="py-20">
+        <div className="max-w-6xl mx-auto px-5 grid md:grid-cols-3 gap-10">
+          {trust.map((t) => (
+            <div key={t.title} className="border-t border-text-primary pt-5">
+              <h3 className="text-lg font-semibold text-text-primary">{t.title}</h3>
+              <p className="mt-2 text-text-secondary">{t.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-24">
         <div className="max-w-6xl mx-auto px-5">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-text-primary">Simple pricing</h2>
-            <p className="text-text-secondary mt-3">No free tier. Cancel any time.</p>
+          <div className="max-w-2xl mb-12">
+            <h2 className="text-4xl md:text-5xl font-semibold text-text-primary">
+              Simple <span className="gradient-text">pricing</span>
+            </h2>
+            <p className="text-lg text-text-secondary mt-4">No free tier. Cancel any time.</p>
           </div>
           <Plans />
         </div>

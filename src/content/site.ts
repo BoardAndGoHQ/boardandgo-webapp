@@ -40,7 +40,7 @@ export const comingSoon = [
   { id: 'telegram', name: 'Telegram', logo: '/logos/telegram.svg' },
 ];
 
-export type Tool = { name: string; title: string; summary: string; detail: string; plan: 'Starter' | 'Pro' | 'Business' };
+export type Tool = { name: 'flight_status' | 'track_flight' | 'airport_weather' | 'aircraft_near' | 'airport_board' | 'flight_options' | 'should_i_leave_now' | 'watch_flight' | 'flight_news'; title: string; summary: string; detail: string; plan: 'Starter' | 'Pro' | 'Business' };
 
 export const tools: Tool[] = [
   {

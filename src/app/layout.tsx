@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import { Inter, Jura } from 'next/font/google';
+import { Inter, Instrument_Serif, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 
 const inter = Inter({ variable: '--font-inter', subsets: ['latin'], display: 'swap' });
-const jura = Jura({ variable: '--font-jura', subsets: ['latin'], display: 'swap' });
+const bookSerif = Source_Serif_4({ variable: '--font-book', subsets: ['latin'], display: 'swap', preload: false });
+const serif = Instrument_Serif({ variable: '--font-serif', subsets: ['latin'], weight: '400', style: ['normal', 'italic'], display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.boardandgo.com'),
@@ -23,12 +24,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jura.variable} light`}>
+    <html lang="en" className={`${inter.variable} ${serif.variable} ${bookSerif.variable}`}>
       <body className="min-h-screen flex flex-col bg-bg-primary text-text-primary">
-        <div aria-hidden="true" className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-          <div className="absolute -top-40 -left-40 w-175 h-175 rounded-full bg-[radial-gradient(circle,rgba(160,67,10,0.10)_0%,transparent_70%)] animate-drift" />
-          <div className="absolute top-1/3 -right-32 w-125 h-125 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.08)_0%,transparent_70%)] animate-drift-reverse" />
-        </div>
         <Header />
         <main className="flex-1 relative z-10">{children}</main>
         <Footer />

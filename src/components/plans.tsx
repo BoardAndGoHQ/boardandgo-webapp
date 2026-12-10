@@ -1,46 +1,33 @@
 import Link from 'next/link';
-import { Check, ArrowRight, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { plans } from '@/content/site';
 
 export function Plans() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {plans.map((plan, i) => {
         const popular = i === 1;
         return (
-          <div key={plan.name} className={`relative glass-card rounded-2xl p-7 md:p-8 flex flex-col ${popular ? 'ring-2 ring-accent-copper shadow-lg' : ''}`}>
-            {popular && (
-              <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 bg-accent-copper text-white text-xs font-semibold px-4 py-1 rounded-full shadow-md">
-                <Sparkles className="w-3 h-3" />
-                Most popular
-              </span>
-            )}
-            <div className="text-center mb-7">
-              <h3 className="text-xl font-bold text-text-primary">{plan.name}</h3>
-              <p className="text-text-muted text-sm mt-1 mb-5">{plan.description}</p>
-              <p className="flex items-baseline justify-center gap-1">
-                <span className="text-4xl font-bold text-text-primary">${plan.price}</span>
-                <span className="text-text-muted text-sm">/ month</span>
-              </p>
+          <div key={plan.name} className={`rounded-3xl p-8 flex flex-col border ${popular ? 'bg-text-primary text-white border-text-primary' : 'bg-white border-border-subtle'}`}>
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold">{plan.name}</h3>
+              {popular && <span className="text-xs font-medium rounded-full px-2.5 py-1 bg-white/15">Most popular</span>}
             </div>
-            <ul className="space-y-3 mb-8 flex-1">
+            <p className={`text-sm mt-1 ${popular ? 'text-white/60' : 'text-text-muted'}`}>{plan.description}</p>
+            <p className="mt-8 flex items-baseline gap-1">
+              <span className="text-5xl font-semibold tracking-tight">${plan.price}</span>
+              <span className={`text-sm ${popular ? 'text-white/60' : 'text-text-muted'}`}>/month</span>
+            </p>
+            <ul className="mt-8 space-y-3 flex-1">
               {plan.features.map((f) => (
                 <li key={f} className="flex items-start gap-3 text-sm">
-                  <span className="w-5 h-5 rounded-full bg-accent-copper/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-accent-copper" />
-                  </span>
-                  <span className="text-text-secondary">{f}</span>
+                  <Check className={`w-4 h-4 mt-0.5 shrink-0 ${popular ? 'text-[#F0A06E]' : 'text-accent-copper'}`} />
+                  <span className={popular ? 'text-white/85' : 'text-text-secondary'}>{f}</span>
                 </li>
               ))}
             </ul>
-            <Link
-              href="/#connect"
-              className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors ${
-                popular ? 'bg-accent-copper hover:bg-accent-copper/90 text-white' : 'bg-white/70 border border-border-subtle text-text-primary hover:border-accent-copper/40'
-              }`}
-            >
-              Get started
-              <ArrowRight className="w-4 h-4" />
+            <Link href="/#connect" className={`mt-10 h-11 rounded-full inline-flex items-center justify-center text-sm font-medium transition-colors ${popular ? 'bg-white text-text-primary hover:bg-white/90' : 'bg-text-primary text-white hover:bg-black'}`}>
+              Get {plan.name}
             </Link>
           </div>
         );
