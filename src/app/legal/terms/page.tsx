@@ -38,7 +38,7 @@ const sections = [
   {
     title: 'Subscription and Billing',
     icon: FileText,
-    items: ['Basic (Free): Single flight tracking with basic updates', 'Pro ($5/month): Up to 3 connecting flights with AI assistance', 'Business ($10/month): Unlimited tracking with premium features'],
+    items: ['Starter ($1/month): Live flight tracking, flight status and airport weather', 'Pro ($5/month): Everything in Starter plus airport boards, route options, departure timing and live streams', 'Business ($10/month): Everything in Pro plus disruption news, highest limits and priority support'],
     intro: 'Our service tiers include:',
     outro: 'Subscriptions are billed monthly and can be canceled at any time.',
   },

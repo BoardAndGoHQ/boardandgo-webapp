@@ -241,7 +241,7 @@ export default function FeaturesPage() {
             href="/register"
             className="inline-flex items-center gap-2 bg-accent-copper text-white px-8 py-3.5 rounded-full font-semibold text-sm hover:bg-accent-copper/90 transition-all glow-primary hover:scale-105"
           >
-            Get Started Free
+            Get Started
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
