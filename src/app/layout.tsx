@@ -20,6 +20,11 @@ export const metadata: Metadata = {
     siteName: 'BoardAndGo',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'BoardAndGo | Live flight data for AI agents',
+    description: 'Live flight status, gates, delays and positions for ChatGPT, Claude, Gemini and Grok.',
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -9,13 +9,13 @@ const sections: LegalSection[] = [
     title: 'The service',
     body: (
       <p>
-        BoardAndGo is an app that gives AI assistants flight status, live aircraft positions, airport boards, route options, airport weather, departure timing and disruption news. You use it by adding it to an assistant such as ChatGPT, Claude, Gemini or Grok.
+        BoardAndGo is an app that gives AI agents flight status, live aircraft positions, airport boards, route options, airport weather, departure timing and disruption news. You use it by adding it to an AI agent such as ChatGPT, Claude, Gemini or Grok.
       </p>
     ),
   },
   {
     title: 'Accounts',
-    body: <p>You need an account and a paid plan to use BoardAndGo. Keep your sign-in secure; you are responsible for activity under your account, including requests your assistant makes on your behalf.</p>,
+    body: <p>You need an account and a paid plan to use BoardAndGo. Keep your sign-in secure; you are responsible for activity under your account, including requests your AI agent makes on your behalf.</p>,
   },
   {
     title: 'Plans and billing',
@@ -57,8 +57,8 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: 'AI assistants',
-    body: <p>Your assistant is provided by a third party. We are not responsible for how it interprets, summarises or acts on BoardAndGo&apos;s answers.</p>,
+    title: 'AI agents',
+    body: <p>Your AI agent is provided by a third party. We are not responsible for how it interprets, summarises or acts on BoardAndGo&apos;s answers.</p>,
   },
   {
     title: 'Limitation of liability',
@@ -74,7 +74,7 @@ const sections: LegalSection[] = [
   },
   {
     title: 'Ending your use',
-    body: <p>You can stop using BoardAndGo at any time by cancelling your plan and disconnecting it from your assistant. We may suspend accounts that break these terms.</p>,
+    body: <p>You can stop using BoardAndGo at any time by cancelling your plan and disconnecting it from your AI agent. We may suspend accounts that break these terms.</p>,
   },
   {
     title: 'Contact',
@@ -91,7 +91,7 @@ export default function TermsPage() {
     <LegalPage
       title="Terms of Service"
       updated="10 December 2026"
-      intro={<p>These terms apply when you or your AI assistant use BoardAndGo. By connecting BoardAndGo to an assistant, you agree to them.</p>}
+      intro={<p>These terms apply when you or your AI agent use BoardAndGo. By connecting BoardAndGo to an AI agent, you agree to them.</p>}
       sections={sections}
     />
   );

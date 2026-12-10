@@ -42,7 +42,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <Link href="/#connect" className="hidden sm:inline-flex items-center bg-text-primary text-white px-4 h-9 rounded-full text-sm font-medium hover:bg-black transition-colors">
-            Add to your assistant
+            Add to your AI agent
           </Link>
           <button type="button" className="md:hidden p-2 -mr-2 text-text-primary" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -58,7 +58,7 @@ export function Header() {
             </Link>
           ))}
           <Link href="/#connect" onClick={() => setOpen(false)} className="block text-center mt-3 bg-text-primary text-white h-11 leading-[44px] rounded-full text-sm font-medium">
-            Add to your assistant
+            Add to your AI agent
           </Link>
         </nav>
       )}

@@ -5,7 +5,7 @@ import { tools, sources, type Tool } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Features',
-  description: 'What your AI assistant can do with BoardAndGo: flight status, live tracking, airport boards, route options, weather, leave-by times and disruption news.',
+  description: 'What your AI agent can do with BoardAndGo: flight status, live tracking, airport boards, route options, weather, leave-by times and disruption news.',
 };
 
 const groups: { title: string; names: Tool['name'][] }[] = [
@@ -24,7 +24,7 @@ export default function FeaturesPage() {
           <h1 className="text-5xl md:text-6xl font-semibold leading-[1.05] text-text-primary">
             Everything about your flight, <span className="gradient-text">in one question.</span>
           </h1>
-          <p className="mt-6 text-lg text-text-secondary">Your assistant picks the right lookup on its own. You just ask.</p>
+          <p className="mt-6 text-lg text-text-secondary">Your AI agent picks the right lookup on its own. You just ask.</p>
         </div>
       </section>
 
@@ -68,7 +68,7 @@ export default function FeaturesPage() {
       <section className="py-16">
         <div className="max-w-6xl mx-auto px-5">
           <Link href="/#connect" className="inline-flex items-center gap-2 bg-text-primary text-white px-6 h-12 rounded-full font-medium hover:bg-black transition-colors">
-            Add to your assistant <ArrowRight className="w-4 h-4" />
+            Add to your AI agent <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

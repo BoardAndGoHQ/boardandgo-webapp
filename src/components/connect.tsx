@@ -8,7 +8,7 @@ export function Connect() {
       <div className="max-w-6xl mx-auto px-5">
         <div className="max-w-2xl mb-12">
           <h2 className="text-4xl md:text-5xl font-semibold text-text-primary">
-            Add it to your <span className="gradient-text">assistant</span>
+            Add it to your <span className="gradient-text">AI agent</span>
           </h2>
           <p className="text-lg text-text-secondary mt-4">Install the BoardAndGo app, sign in, pick a plan. That&apos;s it.</p>
         </div>

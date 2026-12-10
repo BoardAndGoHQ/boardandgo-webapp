@@ -9,14 +9,14 @@ const sections: LegalSection[] = [
     title: 'What we collect',
     body: (
       <>
-        <p>BoardAndGo is used through AI assistants. We collect only what is needed to run the service:</p>
+        <p>BoardAndGo is used through AI agents. We collect only what is needed to run the service:</p>
         <ul>
           <li><strong>Account details:</strong> the email address and name you sign in with, and your plan.</li>
           <li><strong>Requests from your agent:</strong> the tool called and its inputs, such as a flight number, airport code, date or travel time.</li>
           <li><strong>Usage and technical data:</strong> timestamps, request counts, error logs and IP address, used for rate limits, billing and security.</li>
           <li><strong>Payment details:</strong> handled by our payment processor. We do not store full card numbers.</li>
         </ul>
-        <p>We do not receive your full conversation with your assistant. We see only the requests your assistant chooses to send to BoardAndGo.</p>
+        <p>We do not receive your full conversation with your AI agent. We see only the requests your AI agent chooses to send to BoardAndGo.</p>
       </>
     ),
   },
@@ -42,10 +42,10 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: 'Your AI assistant',
+    title: 'Your AI agent',
     body: (
       <p>
-        Your assistant (for example ChatGPT, Claude, Gemini or Grok) is run by its own provider under its own privacy policy. What your assistant does with BoardAndGo&apos;s answers is governed by that provider&apos;s terms, not ours.
+        Your AI agent (for example ChatGPT, Claude, Gemini or Grok) is run by its own provider under its own privacy policy. What your AI agent does with BoardAndGo&apos;s answers is governed by that provider&apos;s terms, not ours.
       </p>
     ),
   },
@@ -65,7 +65,7 @@ const sections: LegalSection[] = [
     title: 'Your rights',
     body: (
       <>
-        <p>You can ask to access, correct, export or delete your data, or object to how we use it. You can disconnect BoardAndGo from your assistant at any time in its settings.</p>
+        <p>You can ask to access, correct, export or delete your data, or object to how we use it. You can disconnect BoardAndGo from your AI agent at any time in its settings.</p>
         <p>
           Email <a href={`mailto:${contact.privacy}`}>{contact.privacy}</a> and we will respond within 30 days.
         </p>
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       updated="10 December 2026"
-      intro={<p>This policy explains what BoardAndGo collects when your AI assistant uses our flight data service, and what we do with it.</p>}
+      intro={<p>This policy explains what BoardAndGo collects when your AI agent uses our flight data service, and what we do with it.</p>}
       sections={sections}
     />
   );
