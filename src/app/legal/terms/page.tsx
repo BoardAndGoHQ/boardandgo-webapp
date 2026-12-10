@@ -9,7 +9,7 @@ const sections: LegalSection[] = [
     title: 'The service',
     body: (
       <p>
-        BoardAndGo is a Model Context Protocol (MCP) server that gives AI assistants flight status, live aircraft positions, airport boards, route options, airport weather, departure timing and disruption news. You use it by connecting it to an assistant such as ChatGPT, Claude, Gemini or Grok.
+        BoardAndGo is an app that gives AI assistants flight status, live aircraft positions, airport boards, route options, airport weather, departure timing and disruption news. You use it by adding it to an assistant such as ChatGPT, Claude, Gemini or Grok.
       </p>
     ),
   },

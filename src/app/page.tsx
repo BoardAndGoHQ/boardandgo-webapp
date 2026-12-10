@@ -7,7 +7,7 @@ import { Plans } from '@/components/plans';
 import { tools } from '@/content/site';
 
 const steps = [
-  { icon: Plug, title: 'Connect', text: 'Paste the BoardAndGo URL into ChatGPT or Claude as a connector.' },
+  { icon: Plug, title: 'Connect', text: 'Add the BoardAndGo app in ChatGPT, Claude, Gemini or Grok.' },
   { icon: KeyRound, title: 'Sign in', text: 'Approve access and choose a plan from $1 a month.' },
   { icon: MessageSquare, title: 'Ask', text: '"Is my flight on time?" Your agent calls BoardAndGo and answers with live data.' },
 ];
@@ -51,7 +51,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center lg:text-left">
             <span className="inline-flex items-center gap-2 glass-card rounded-full px-4 py-1.5 text-xs font-medium text-accent-copper">
-              MCP server for AI assistants
+              Flight data for AI assistants
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] text-text-primary">
               Live flight data

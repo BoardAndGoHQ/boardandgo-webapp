@@ -1,8 +1,6 @@
 // Single source of truth for the site's copy, links and plans.
 // To make a platform button live, set its `href`. An empty href renders as "Coming soon".
 
-export const MCP_URL = 'https://boardandgo-mcp.everyai-com.workers.dev/mcp';
-
 export const contact = {
   general: 'contact@boardandgo.com',
   privacy: 'privacy@boardandgo.com',
@@ -16,7 +14,6 @@ export type Platform = {
   vendor: string;
   logo: string;
   href: string;
-  steps?: string[];
 };
 
 export const platforms: Platform[] = [
@@ -26,11 +23,6 @@ export const platforms: Platform[] = [
     vendor: 'OpenAI',
     logo: '/logos/openai.svg',
     href: '',
-    steps: [
-      'Settings → Apps & Connectors → Developer mode',
-      'Create, then paste the BoardAndGo URL',
-      'Sign in and pick a plan',
-    ],
   },
   {
     id: 'claude',
@@ -38,11 +30,6 @@ export const platforms: Platform[] = [
     vendor: 'Anthropic',
     logo: '/logos/claude.svg',
     href: '',
-    steps: [
-      'Settings → Connectors → Add custom connector',
-      'Paste the BoardAndGo URL',
-      'Approve, sign in and pick a plan',
-    ],
   },
   { id: 'gemini', name: 'Gemini', vendor: 'Google', logo: '/logos/gemini.svg', href: '' },
   { id: 'grok', name: 'Grok', vendor: 'xAI', logo: '/logos/grok.svg', href: '' },
