@@ -8,8 +8,7 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: 'Which assistants does BoardAndGo work with?', a: 'ChatGPT, Claude, Gemini and Grok, with WhatsApp and Telegram coming soon.' },
-  { q: 'Is there a free plan?', a: 'No. Plans start at $1 a month.' },
+  { q: 'Which AI agents does BoardAndGo work with?', a: 'ChatGPT, Claude, Gemini and Grok, with WhatsApp and Telegram coming soon.' },
   { q: 'Can I switch plans?', a: 'Yes. Upgrade or downgrade at any time; the change takes effect immediately.' },
   { q: 'Can I cancel?', a: 'Yes, at any time. Your plan runs to the end of the period you paid for.' },
   { q: 'Is BoardAndGo a booking service?', a: 'No. BoardAndGo provides flight information to your agent. Always confirm critical details such as gates and departure times with your airline.' },

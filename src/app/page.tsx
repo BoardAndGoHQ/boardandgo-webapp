@@ -14,7 +14,7 @@ const examples = [
 ];
 
 const trust = [
-  { title: 'Nothing made up', text: 'If an airline hasn’t published a gate, your assistant says so. It never guesses.' },
+  { title: 'Nothing made up', text: 'If an airline hasn’t published a gate, your AI agent says so. It never guesses.' },
   { title: 'Live, with sources', text: 'Every answer comes from airline, airport and radar data, with how fresh it is.' },
   { title: 'Times kept straight', text: 'Scheduled, estimated and actual times are never mixed up.' },
 ];
@@ -37,14 +37,14 @@ export default function HomePage() {
           <h1 className="mt-8 text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.02] text-text-primary">
             Live flight answers,
             <br />
-            <span className="gradient-text">right in your assistant.</span>
+            <span className="gradient-text">right in your AI agent.</span>
           </h1>
           <p className="mt-6 text-lg md:text-xl text-text-secondary max-w-2xl mx-auto">
             Ask about any flight and get the real gate, delay and the time you should leave. No apps to check, no tabs to juggle.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="#connect" className="inline-flex items-center justify-center gap-2 bg-text-primary text-white px-6 h-12 rounded-full font-medium hover:bg-black transition-colors">
-              Add to your assistant <ArrowRight className="w-4 h-4" />
+              Add to your AI agent <ArrowRight className="w-4 h-4" />
             </Link>
             <Link href="/pricing" className="inline-flex items-center justify-center px-6 h-12 rounded-full font-medium text-text-primary border border-border-subtle bg-white hover:border-text-primary/30 transition-colors">
               Plans from $1
@@ -65,7 +65,7 @@ export default function HomePage() {
             <h2 className="text-4xl md:text-5xl font-semibold text-text-primary">
               Just <span className="gradient-text">ask</span>
             </h2>
-            <p className="text-lg text-text-secondary mt-4">Talk to your assistant the way you would to a friend who works at the airport.</p>
+            <p className="text-lg text-text-secondary mt-4">Talk to your AI agent the way you would to a friend who works at the airport.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-4">
             {examples.map((e) => (
@@ -100,7 +100,7 @@ export default function HomePage() {
             <h2 className="text-4xl md:text-5xl font-semibold text-text-primary">
               Simple <span className="gradient-text">pricing</span>
             </h2>
-            <p className="text-lg text-text-secondary mt-4">No free tier. Cancel any time.</p>
+            <p className="text-lg text-text-secondary mt-4">Cancel any time.</p>
           </div>
           <Plans />
         </div>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const beliefs = [
-  { title: 'Travel help is moving into assistants', text: 'People already ask ChatGPT and Claude about their trips. Those assistants need live, trustworthy flight data to answer well. BoardAndGo is that data layer.' },
+  { title: 'Travel help is moving into AI agents', text: 'People already ask ChatGPT and Claude about their trips. Those AI agents need live, trustworthy flight data to answer well. BoardAndGo is that data layer.' },
   { title: 'Accuracy over confidence', text: 'An agent that guesses a gate is worse than one that says it does not know. We pass on exactly what airlines, airports and receivers report, and label the gaps.' },
   { title: 'Meet travellers where they are', text: 'Today that is ChatGPT, Claude, Gemini and Grok. Next it is WhatsApp and Telegram, so the same answers reach you in the apps you already use.' },
 ];
@@ -24,7 +24,7 @@ export default function AboutPage() {
             <span className="gradient-text block">for the agent era</span>
           </h1>
           <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-            BoardAndGo started as a flight-tracking app. We rebuilt it as infrastructure: one app that lets any AI assistant answer flight questions with live data.
+            BoardAndGo started as a flight-tracking app. We rebuilt it as infrastructure: one app that lets any AI agent answer flight questions with live data.
           </p>
         </div>
       </section>

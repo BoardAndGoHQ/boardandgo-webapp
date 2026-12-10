@@ -71,7 +71,7 @@ export function PlatformDemo() {
 
   return (
     <div className="w-full">
-      <div role="tablist" aria-label="Choose an assistant" className="flex flex-wrap justify-center gap-2 mb-6">
+      <div role="tablist" aria-label="Choose an AI agent" className="flex flex-wrap justify-center gap-2 mb-6">
         {TABS.map((tab, i) => {
           const active = i === idx;
           return (
