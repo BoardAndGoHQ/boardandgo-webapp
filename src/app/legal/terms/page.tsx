@@ -1,141 +1,98 @@
-'use client';
+import type { Metadata } from 'next';
+import { LegalPage, type LegalSection } from '@/components/legal';
+import { contact, plans } from '@/content/site';
 
-import { Mail, Phone, MapPin, FileText, Shield, Scale } from 'lucide-react';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
+export const metadata: Metadata = { title: 'Terms of Service', description: 'The terms for using BoardAndGo with your AI agent.' };
 
-const sections = [
+const sections: LegalSection[] = [
   {
-    title: 'Service Description',
-    icon: FileText,
-    items: ['Real-time flight tracking and monitoring', 'AI voice call notifications for critical updates', 'Multi-channel notifications (SMS, email, WhatsApp)', 'Connection assistance and rebooking suggestions', 'Weather impact analysis and predictions', 'Terminal navigation assistance'],
-    intro: 'BoardAndGo provides an AI-powered flight tracking and assistance platform that includes:',
+    title: 'The service',
+    body: (
+      <p>
+        BoardAndGo is a Model Context Protocol (MCP) server that gives AI assistants flight status, live aircraft positions, airport boards, route options, airport weather, departure timing and disruption news. You use it by connecting it to an assistant such as ChatGPT, Claude, Gemini or Grok.
+      </p>
+    ),
   },
   {
-    title: 'AI Voice Calls',
-    icon: Phone,
-    items: ['Our AI assistant "Amy" will make voice calls for critical flight updates', 'Calls may be recorded for quality assurance and service improvement', 'Voice interactions are processed using artificial intelligence', 'You can opt out of voice calls while maintaining other notification methods'],
-    intro: 'By using BoardAndGo, you acknowledge and agree that:',
+    title: 'Accounts',
+    body: <p>You need an account and a paid plan to use BoardAndGo. Keep your sign-in secure; you are responsible for activity under your account, including requests your assistant makes on your behalf.</p>,
   },
   {
-    title: 'Data Usage and Privacy',
-    icon: Shield,
-    items: ['Flight itinerary information', 'Current location (for terminal navigation)', 'Contact information for notifications', 'Travel preferences and history', 'Voice call recordings when applicable'],
-    intro: 'To provide our services, we collect and process:',
-    outro: 'All data is processed in accordance with our Privacy Policy and applicable data protection laws.',
+    title: 'Plans and billing',
+    body: (
+      <>
+        <ul>
+          {plans.map((p) => (
+            <li key={p.name}>
+              {p.name}: ${p.price} per month
+            </li>
+          ))}
+        </ul>
+        <p>Plans are billed monthly in advance and renew automatically until cancelled. You can cancel at any time and keep access until the end of the paid period. We will give at least 30 days&apos; notice of price changes.</p>
+      </>
+    ),
   },
   {
-    title: 'Service Reliability',
-    icon: Shield,
-    items: ['Flight data is sourced from multiple providers and airlines', 'We cannot guarantee absolute accuracy of third-party information', 'Service availability may be affected by factors beyond our control', 'Users should always verify critical information with their airline'],
-    intro: 'While we strive for 99.9% uptime and accuracy:',
+    title: 'Fair use',
+    body: (
+      <ul>
+        <li>Each plan has request limits. We may slow or pause requests that exceed them.</li>
+        <li>Do not resell, scrape or redistribute BoardAndGo data as a competing service.</li>
+        <li>Do not attempt to break, overload or get around the service&apos;s security or limits.</li>
+        <li>Use the service in line with applicable laws.</li>
+      </ul>
+    ),
   },
   {
-    title: 'User Responsibilities',
-    icon: Scale,
-    items: ['Provide accurate flight and contact information', 'Maintain updated contact details for notifications', 'Not rely solely on BoardAndGo for critical travel decisions', 'Use the service in compliance with applicable laws and regulations'],
-    intro: 'Users agree to:',
+    title: 'Accuracy of information',
+    body: (
+      <>
+        <p>
+          BoardAndGo passes on data from airlines, airports, flight data providers, ADS-B receivers and weather services. We mark information that no source reported, but we cannot guarantee that third-party data is complete, accurate or current.
+        </p>
+        <p>
+          <strong>Always confirm critical details, such as gates, departure times and cancellations, with your airline or airport.</strong> BoardAndGo is not a substitute for official airline communications.
+        </p>
+      </>
+    ),
   },
   {
-    title: 'Subscription and Billing',
-    icon: FileText,
-    items: ['Starter ($1/month): Live flight tracking, flight status and airport weather', 'Pro ($5/month): Everything in Starter plus airport boards, route options, departure timing and live streams', 'Business ($10/month): Everything in Pro plus disruption news, highest limits and priority support'],
-    intro: 'Our service tiers include:',
-    outro: 'Subscriptions are billed monthly and can be canceled at any time.',
+    title: 'AI assistants',
+    body: <p>Your assistant is provided by a third party. We are not responsible for how it interprets, summarises or acts on BoardAndGo&apos;s answers.</p>,
   },
   {
-    title: 'Limitation of Liability',
-    icon: Scale,
-    items: ['Missed connections due to inaccurate third-party data', 'Costs incurred from AI-suggested alternative arrangements', 'Consequential losses from service disruptions', 'Issues arising from telecommunication service failures'],
-    intro: 'BoardAndGo shall not be liable for:',
+    title: 'Limitation of liability',
+    body: (
+      <p>
+        To the extent the law allows, BoardAndGo is not liable for missed flights or connections, travel costs, or indirect or consequential losses arising from use of the service or reliance on its data. Our total liability is limited to the amount you paid us in the three months before the claim.
+      </p>
+    ),
   },
   {
-    title: 'Service Modifications',
-    icon: FileText,
-    items: ['Modify or discontinue features with reasonable notice', 'Update pricing with 30 days advance notice', 'Improve AI systems and algorithms', 'Add or remove third-party data sources'],
-    intro: 'We reserve the right to:',
+    title: 'Changes to the service',
+    body: <p>We may add, change or remove tools and data sources. We will give reasonable notice of changes that materially reduce what your plan includes.</p>,
+  },
+  {
+    title: 'Ending your use',
+    body: <p>You can stop using BoardAndGo at any time by cancelling your plan and disconnecting it from your assistant. We may suspend accounts that break these terms.</p>,
+  },
+  {
+    title: 'Contact',
+    body: (
+      <p>
+        Questions about these terms: <a href={`mailto:${contact.legal}`}>{contact.legal}</a>.
+      </p>
+    ),
   },
 ];
 
 export default function TermsPage() {
-  const heroRef = useScrollReveal<HTMLDivElement>();
-  const contentRef = useScrollReveal<HTMLDivElement>();
-
   return (
-    <div className="relative pt-16 md:pt-24 pb-20">
-      {/* Decorative blob */}
-      <div className="absolute top-16 right-1/4 w-100 h-100 bg-accent-copper/5 rounded-full blur-3xl pointer-events-none animate-drift" />
-
-      <div className="max-w-4xl mx-auto px-5">
-        {/* Header */}
-        <div ref={heroRef} className="scroll-reveal text-center mb-14">
-          <div className="inline-flex items-center gap-2 glass-card rounded-full px-4 py-1.5 text-xs font-medium text-accent-copper mb-6">
-            <Scale className="w-3.5 h-3.5" />
-            Legal
-          </div>
-          <h1 className="text-3xl md:text-5xl font-bold text-text-primary mb-3">Terms &amp; Conditions</h1>
-          <p className="text-text-secondary">Our service agreement and usage terms</p>
-        </div>
-
-        <div ref={contentRef} className="scroll-reveal space-y-6">
-          {sections.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <div
-                key={s.title}
-                className="glass-card rounded-2xl p-6 md:p-8 animate-fade-up"
-                style={{ animationDelay: `${i * 60}ms` }}
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-accent-copper/10 flex items-center justify-center text-accent-copper shrink-0">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <h2 className="text-lg font-bold text-text-primary">{s.title}</h2>
-                </div>
-                <p className="text-sm text-text-secondary mb-3">{s.intro}</p>
-                <ul className="space-y-2 pl-1">
-                  {s.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-text-secondary">
-                      <div className="w-1.5 h-1.5 rounded-full bg-accent-copper mt-2 shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                {s.outro && <p className="text-sm text-text-muted mt-3 italic">{s.outro}</p>}
-              </div>
-            );
-          })}
-
-          {/* Contact */}
-          <div className="glass-card rounded-2xl p-6 md:p-8">
-            <h2 className="text-lg font-bold text-text-primary mb-4">Contact Information</h2>
-            <p className="text-sm text-text-secondary mb-5">For questions about these terms, contact us at:</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { icon: Mail, label: 'Email', value: 'legal@boardandgo.com' },
-                { icon: Phone, label: 'Phone', value: '+1 (231) 625-5322' },
-                { icon: MapPin, label: 'Address', value: 'Trassaco Springs Estates' },
-              ].map((c) => {
-                const CIcon = c.icon;
-                return (
-                  <div key={c.label} className="glass rounded-xl p-4 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-accent-copper/10 flex items-center justify-center text-accent-copper shrink-0">
-                      <CIcon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-text-muted">{c.label}</p>
-                      <p className="text-sm font-medium text-text-primary">{c.value}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <p className="text-xs text-text-muted text-center pt-6 border-t border-border-subtle">
-            Last updated: January 2, 2025
-          </p>
-        </div>
-      </div>
-    </div>
+    <LegalPage
+      title="Terms of Service"
+      updated="10 December 2026"
+      intro={<p>These terms apply when you or your AI assistant use BoardAndGo. By connecting BoardAndGo to an assistant, you agree to them.</p>}
+      sections={sections}
+    />
   );
 }

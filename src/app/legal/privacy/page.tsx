@@ -1,175 +1,102 @@
-'use client';
+import type { Metadata } from 'next';
+import { LegalPage, type LegalSection } from '@/components/legal';
+import { contact } from '@/content/site';
 
-import { Mail, Phone, MapPin, Database, Eye, Lock, Globe, Users, Clock, ShieldCheck } from 'lucide-react';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
+export const metadata: Metadata = { title: 'Privacy Policy', description: 'How BoardAndGo handles data when your AI agent uses it.' };
 
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  'Data Collection': Database,
-  'Use of Information': Eye,
-  'AI Voice System': Phone,
-  'Data Sharing': Globe,
-  'Data Security': Lock,
-  'User Rights': Users,
-  'Data Retention': Clock,
-  'International Transfers': Globe,
-  "Children's Privacy": ShieldCheck,
-};
-
-const sections = [
+const sections: LegalSection[] = [
   {
-    title: 'Data Collection',
-    subsections: [
-      { heading: 'Essential Flight Data', intro: 'We collect:', items: ['Flight itineraries and booking references', 'Airline and flight numbers', 'Departure and arrival information', 'Connection details', 'Travel document information (when provided)'] },
-      { heading: 'Personal Information', intro: 'To provide personalized service, we collect:', items: ['Name and contact details', 'Phone number (for AI voice calls)', 'Email address', 'WhatsApp number (if enabled)', 'Travel preferences'] },
-    ],
+    title: 'What we collect',
+    body: (
+      <>
+        <p>BoardAndGo is used through AI assistants. We collect only what is needed to run the service:</p>
+        <ul>
+          <li><strong>Account details:</strong> the email address and name you sign in with, and your plan.</li>
+          <li><strong>Requests from your agent:</strong> the tool called and its inputs, such as a flight number, airport code, date or travel time.</li>
+          <li><strong>Usage and technical data:</strong> timestamps, request counts, error logs and IP address, used for rate limits, billing and security.</li>
+          <li><strong>Payment details:</strong> handled by our payment processor. We do not store full card numbers.</li>
+        </ul>
+        <p>We do not receive your full conversation with your assistant. We see only the requests your assistant chooses to send to BoardAndGo.</p>
+      </>
+    ),
   },
   {
-    title: 'Use of Information',
-    items: ['Track and monitor your flights in real-time', 'Provide AI voice call updates about critical changes', 'Calculate optimal connection routes', 'Send multi-channel notifications', 'Suggest alternative arrangements during disruptions', "Improve our AI assistant's understanding and responses"],
-    intro: 'Your data enables us to:',
+    title: 'How we use it',
+    body: (
+      <ul>
+        <li>To answer your agent&apos;s requests with flight, airport and weather data.</li>
+        <li>To manage your account, plan, limits and billing.</li>
+        <li>To keep the service secure, prevent abuse and fix problems.</li>
+        <li>To understand which tools are used so we can improve them.</li>
+      </ul>
+    ),
   },
   {
-    title: 'AI Voice System',
-    items: ['Uses voice recognition to understand responses', 'Records calls for quality improvement', 'Processes conversations using artificial intelligence', 'Learns from interactions to improve service'],
-    intro: 'Our AI voice system "Amy":',
-    outro: 'Voice recordings are stored securely and automatically deleted after 30 days unless required for specific service improvements or legal compliance.',
+    title: 'Who we share it with',
+    body: (
+      <>
+        <p>To answer a request we send its flight or airport details, never your account details, to our data providers: Exa (flight schedules, status and news search), AeroDataBox, AirLabs, adsb.fi, adsb.lol and the NOAA Aviation Weather Center.</p>
+        <p>We also use infrastructure providers to host the service and a payment processor to take payments. They process data on our behalf.</p>
+        <p>We do not sell your personal data.</p>
+      </>
+    ),
   },
   {
-    title: 'Data Sharing',
-    items: ['Airlines (for flight status verification)', 'Airports (for terminal navigation)', 'Weather services (for impact analysis)', 'Service providers (SMS, email, voice calls)'],
-    intro: 'We share data with:',
-    outro: 'We never sell your personal data to third parties.',
+    title: 'Your AI assistant',
+    body: (
+      <p>
+        Your assistant (for example ChatGPT, Claude, Gemini or Grok) is run by its own provider under its own privacy policy. What your assistant does with BoardAndGo&apos;s answers is governed by that provider&apos;s terms, not ours.
+      </p>
+    ),
   },
   {
-    title: 'Data Security',
-    items: ['End-to-end encryption for all transmissions', 'Secure cloud storage with regular backups', 'Access controls and authentication', 'Regular security audits', 'Employee training on data protection'],
-    intro: 'We protect your data through:',
+    title: 'Retention',
+    body: (
+      <p>
+        We keep account details while your account is open. Request logs are kept only as long as needed for billing, security and troubleshooting, then deleted or anonymised. Payment records are kept as long as the law requires.
+      </p>
+    ),
   },
   {
-    title: 'User Rights',
-    items: ['Access your personal data', 'Correct inaccurate information', 'Request data deletion', 'Opt out of AI voice calls', 'Export your data', 'Withdraw consent for data processing'],
-    intro: 'You have the right to:',
+    title: 'Security',
+    body: <p>All traffic to BoardAndGo is encrypted in transit. Access is through signed-in tokens, and access to production data is limited to people who need it.</p>,
   },
   {
-    title: 'Data Retention',
-    items: ['Active accounts: Duration of account activity', 'Flight data: 90 days after completion', 'Voice recordings: 30 days', 'Payment information: As required by law'],
-    intro: 'We retain data for:',
+    title: 'Your rights',
+    body: (
+      <>
+        <p>You can ask to access, correct, export or delete your data, or object to how we use it. You can disconnect BoardAndGo from your assistant at any time in its connector settings.</p>
+        <p>
+          Email <a href={`mailto:${contact.privacy}`}>{contact.privacy}</a> and we will respond within 30 days.
+        </p>
+      </>
+    ),
   },
   {
-    title: 'International Transfers',
-    text: 'As a global service, we may transfer data across borders. All international transfers comply with relevant data protection laws and use appropriate safeguards.',
+    title: 'International transfers',
+    body: <p>Our providers run services in several countries. Where data leaves your country, we rely on appropriate safeguards required by applicable law.</p>,
   },
   {
-    title: "Children's Privacy",
-    text: 'BoardAndGo does not knowingly collect data from children under 13. Parents or guardians should manage flight tracking for young travelers.',
+    title: 'Children',
+    body: <p>BoardAndGo is not intended for children under 13, and we do not knowingly collect their data.</p>,
+  },
+  {
+    title: 'Changes and contact',
+    body: (
+      <p>
+        We will post changes to this policy here and update the date above. Questions: <a href={`mailto:${contact.privacy}`}>{contact.privacy}</a>.
+      </p>
+    ),
   },
 ];
 
 export default function PrivacyPage() {
-  const heroRef = useScrollReveal<HTMLDivElement>();
-  const contentRef = useScrollReveal<HTMLDivElement>();
-
   return (
-    <div className="relative pt-16 md:pt-24 pb-20">
-      <div className="absolute top-16 left-1/4 w-100 h-100 bg-accent-copper/5 rounded-full blur-3xl pointer-events-none animate-drift" />
-
-      <div className="max-w-4xl mx-auto px-5">
-        {/* Header */}
-        <div ref={heroRef} className="scroll-reveal text-center mb-14">
-          <div className="inline-flex items-center gap-2 glass-card rounded-full px-4 py-1.5 text-xs font-medium text-accent-copper mb-6">
-            <Lock className="w-3.5 h-3.5" />
-            Privacy
-          </div>
-          <h1 className="text-3xl md:text-5xl font-bold text-text-primary mb-3">Privacy Policy</h1>
-          <p className="text-text-secondary">How we handle and protect your data</p>
-        </div>
-
-        <div ref={contentRef} className="scroll-reveal space-y-6">
-          {sections.map((s, i) => {
-            const Icon = iconMap[s.title] || Lock;
-            return (
-              <div
-                key={s.title}
-                className="glass-card rounded-2xl p-6 md:p-8 animate-fade-up"
-                style={{ animationDelay: `${i * 60}ms` }}
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-accent-copper/10 flex items-center justify-center text-accent-copper shrink-0">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <h2 className="text-lg font-bold text-text-primary">{s.title}</h2>
-                </div>
-
-                {'subsections' in s && s.subsections ? (
-                  <div className="space-y-5">
-                    {s.subsections.map((sub) => (
-                      <div key={sub.heading} className="glass rounded-xl p-5">
-                        <h3 className="text-base font-semibold text-text-primary mb-3">{sub.heading}</h3>
-                        <p className="text-sm text-text-secondary mb-2">{sub.intro}</p>
-                        <ul className="space-y-2 pl-1">
-                          {sub.items.map((item) => (
-                            <li key={item} className="flex items-start gap-2.5 text-sm text-text-secondary">
-                              <div className="w-1.5 h-1.5 rounded-full bg-accent-copper mt-2 shrink-0" />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                ) : 'text' in s && s.text ? (
-                  <p className="text-sm text-text-secondary leading-relaxed">{s.text}</p>
-                ) : (
-                  <>
-                    {'intro' in s && <p className="text-sm text-text-secondary mb-3">{s.intro}</p>}
-                    {'items' in s && (
-                      <ul className="space-y-2 pl-1">
-                        {s.items!.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 text-sm text-text-secondary">
-                            <div className="w-1.5 h-1.5 rounded-full bg-accent-copper mt-2 shrink-0" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {'outro' in s && s.outro && <p className="text-sm text-text-muted mt-3 italic">{s.outro}</p>}
-                  </>
-                )}
-              </div>
-            );
-          })}
-
-          {/* Contact */}
-          <div className="glass-card rounded-2xl p-6 md:p-8">
-            <h2 className="text-lg font-bold text-text-primary mb-4">Contact Information</h2>
-            <p className="text-sm text-text-secondary mb-5">For privacy concerns:</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { icon: Mail, label: 'Email', value: 'privacy@boardandgo.com' },
-                { icon: Phone, label: 'Phone', value: '+1 (231) 625-5322' },
-                { icon: MapPin, label: 'Address', value: 'Trassaco Springs Estates' },
-              ].map((c) => {
-                const CIcon = c.icon;
-                return (
-                  <div key={c.label} className="glass rounded-xl p-4 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-accent-copper/10 flex items-center justify-center text-accent-copper shrink-0">
-                      <CIcon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-text-muted">{c.label}</p>
-                      <p className="text-sm font-medium text-text-primary">{c.value}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <p className="text-xs text-text-muted text-center pt-6 border-t border-border-subtle">
-            Last updated: January 2, 2025
-          </p>
-        </div>
-      </div>
-    </div>
+    <LegalPage
+      title="Privacy Policy"
+      updated="10 December 2026"
+      intro={<p>This policy explains what BoardAndGo collects when your AI assistant uses our flight data service, and what we do with it.</p>}
+      sections={sections}
+    />
   );
 }
