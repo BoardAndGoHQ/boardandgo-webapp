@@ -20,9 +20,9 @@ export default function PricingPage() {
     <>
       <section className="pt-16 md:pt-24 pb-12">
         <div className="max-w-4xl mx-auto px-5 text-center space-y-5">
-          <h1 className="text-4xl md:text-6xl font-bold text-text-primary leading-tight">
+          <h1 className="text-5xl md:text-6xl font-semibold text-text-primary leading-[1.05]">
             Pricing
-            <span className="gradient-text block mt-1">from $1 a month</span>
+            <span className="gradient-text block">from $1 a month</span>
           </h1>
           <p className="text-lg text-text-secondary max-w-2xl mx-auto">Every plan includes live flight status and tracking. Pick more tools and higher limits as your agent does more.</p>
         </div>
@@ -35,7 +35,7 @@ export default function PricingPage() {
       <Connect />
       <section className="py-16">
         <div className="max-w-3xl mx-auto px-5">
-          <h2 className="text-2xl md:text-3xl font-bold text-text-primary text-center mb-8">Questions</h2>
+          <h2 className="text-2xl md:text-3xl font-semibold text-text-primary text-center mb-8">Questions</h2>
           <div className="space-y-3">
             {faqs.map((f) => (
               <details key={f.q} className="glass-card rounded-xl p-5 group">
