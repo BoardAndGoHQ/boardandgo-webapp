@@ -24,7 +24,7 @@ export default function AboutPage() {
             <span className="gradient-text block mt-1">for the agent era</span>
           </h1>
           <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-            BoardAndGo started as a flight-tracking app. We rebuilt it as infrastructure: one connector that lets any AI assistant answer flight questions with live data.
+            BoardAndGo started as a flight-tracking app. We rebuilt it as infrastructure: one app that lets any AI assistant answer flight questions with live data.
           </p>
         </div>
       </section>

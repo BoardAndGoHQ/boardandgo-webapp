@@ -13,7 +13,7 @@ const principles = [
   { title: 'Nothing invented', text: 'A field nobody reported comes back as unknown. Your agent never presents a guess as a fact.' },
   { title: 'Sources on every answer', text: 'Each field records which provider reported it, and live positions carry their age in seconds.' },
   { title: 'Built for agents', text: 'Compact, structured responses with clear errors, so assistants call the right tool and read only what they need.' },
-  { title: 'Standard MCP', text: 'One Model Context Protocol server with sign-in. Works wherever your assistant supports MCP connectors.' },
+  { title: 'One app, every assistant', text: 'The same BoardAndGo app and account across ChatGPT, Claude, Gemini and Grok.' },
 ];
 
 export default function FeaturesPage() {
@@ -23,7 +23,7 @@ export default function FeaturesPage() {
         <div className="max-w-4xl mx-auto px-5 text-center space-y-5">
           <h1 className="text-4xl md:text-6xl font-bold text-text-primary leading-tight">
             Nine tools,
-            <span className="gradient-text block mt-1">one connector</span>
+            <span className="gradient-text block mt-1">one app</span>
           </h1>
           <p className="text-lg text-text-secondary max-w-2xl mx-auto">
             Everything your agent needs to answer a traveller: where the plane is, when it leaves, which gate, what the weather is doing, and whether to head out now.

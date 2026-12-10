@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: 'Which assistants does BoardAndGo work with?', a: 'ChatGPT and Claude today through their connector settings. Gemini and Grok are coming, followed by WhatsApp and Telegram.' },
+  { q: 'Which assistants does BoardAndGo work with?', a: 'ChatGPT, Claude, Gemini and Grok, with WhatsApp and Telegram coming soon.' },
   { q: 'Is there a free plan?', a: 'No. Plans start at $1 a month.' },
   { q: 'Can I switch plans?', a: 'Yes. Upgrade or downgrade at any time; the change takes effect immediately.' },
   { q: 'Can I cancel?', a: 'Yes, at any time. Your plan runs to the end of the period you paid for.' },

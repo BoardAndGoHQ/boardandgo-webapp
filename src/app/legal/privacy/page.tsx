@@ -65,7 +65,7 @@ const sections: LegalSection[] = [
     title: 'Your rights',
     body: (
       <>
-        <p>You can ask to access, correct, export or delete your data, or object to how we use it. You can disconnect BoardAndGo from your assistant at any time in its connector settings.</p>
+        <p>You can ask to access, correct, export or delete your data, or object to how we use it. You can disconnect BoardAndGo from your assistant at any time in its settings.</p>
         <p>
           Email <a href={`mailto:${contact.privacy}`}>{contact.privacy}</a> and we will respond within 30 days.
         </p>
