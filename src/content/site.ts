@@ -152,3 +152,60 @@ export const sources = [
   { name: 'Weather', from: 'NOAA Aviation Weather Center' },
   { name: 'News', from: 'Recent web reporting' },
 ];
+
+export const earlyAccessPlatforms = ['ChatGPT', 'Claude', 'Gemini', 'Grok', 'Other'] as const;
+export type EarlyAccessPlatform = (typeof earlyAccessPlatforms)[number];
+
+export const flyFrequencyOptions = [
+  { value: 'weekly', label: 'Weekly' },
+  { value: 'monthly', label: 'Monthly' },
+  { value: 'a few times a year', label: 'A few times a year' },
+  { value: 'rarely', label: 'Rarely' },
+] as const;
+export type FlyFrequency = (typeof flyFrequencyOptions)[number]['value'];
+
+export const wouldPayOptions = [
+  { value: 'yes', label: 'Yes' },
+  { value: 'maybe', label: 'Maybe' },
+  { value: 'no', label: 'No' },
+] as const;
+export type WouldPay = (typeof wouldPayOptions)[number]['value'];
+
+export const earlyAccess = {
+  path: '/early-access',
+  cta: 'Get early access',
+  heroNote: 'Opening to a small group first.',
+  pricingBody: 'Want a place before it opens to everyone? Tell us how you fly and we will email you.',
+  metaTitle: 'Get early access',
+  metaDescription:
+    'Request early access to BoardAndGo: live flight status, gates and delays inside ChatGPT, Claude, Gemini and Grok.',
+  headingAccent: 'early access',
+  lede: 'Live gates, delays and leave-by times, inside the AI agent you already use. Tell us how you travel and we will invite you in.',
+  submit: 'Request early access',
+  sending: 'Sending…',
+  invalidSummary: 'Please fix the fields below.',
+  successTitle: 'You are on the list',
+  successBody: 'We will email you when a place opens.',
+  errorMessage: 'We could not send that. Please try again, or email contact@boardandgo.com.',
+  fallbackTitle: 'Email us to join the list',
+  fallbackBody:
+    'This form is not connected to the signup server yet. Email us and we will add you. Your answers are already filled in.',
+  editAnswers: 'Edit answers',
+  emailLabel: 'Email',
+  emailPlaceholder: 'you@example.com',
+  emailRequired: 'Enter your email address.',
+  emailInvalid: 'Enter a valid email address.',
+  platformsLegend: 'Which AI platforms do you use?',
+  platformsHint: 'Select all that apply.',
+  platformsRequired: 'Select at least one AI platform.',
+  flyLegend: 'How often do you fly?',
+  flyRequired: 'Choose how often you fly.',
+  payLegend: 'Would you pay $1/month for this?',
+  payRequired: 'Choose yes, maybe, or no.',
+  questionLabel: 'Question or comment',
+  questionHint: 'Optional. 2,000 characters at most.',
+  questionTooLong: 'Keep your comment under 2,000 characters.',
+  consentLabel: 'I agree to be contacted about BoardAndGo early access.',
+  consentRequired: 'Please agree to be contacted about early access.',
+  honeypotLabel: 'Website',
+};

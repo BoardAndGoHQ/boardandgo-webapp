@@ -2,9 +2,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { Connect } from '@/components/connect';
+import { EarlyAccessLink } from '@/components/early-access-link';
+import { EarlyAccessPrompt } from '@/components/early-access-prompt';
 import { Plans } from '@/components/plans';
 import { PlatformDemo } from '@/components/platform-demo';
-import { platforms } from '@/content/site';
+import { earlyAccess, platforms } from '@/content/site';
 
 const examples = [
   { q: 'Is BA117 on time?', a: 'On time. Terminal 5, gate B43, departs 08:20.' },
@@ -42,14 +44,18 @@ export default function HomePage() {
           <p className="mt-6 text-lg md:text-xl text-text-secondary max-w-2xl mx-auto">
             Ask about any flight and get the real gate, delay and the time you should leave. No apps to check, no tabs to juggle.
           </p>
-          <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="#connect" className="inline-flex items-center justify-center gap-2 bg-text-primary text-white px-6 h-12 rounded-full font-medium hover:bg-black transition-colors">
+          <div className="mt-9 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+            <EarlyAccessLink className="inline-flex items-center justify-center gap-2 bg-text-primary text-white px-6 h-12 rounded-full font-medium hover:bg-black transition-colors">
+              {earlyAccess.cta} <ArrowRight className="w-4 h-4" />
+            </EarlyAccessLink>
+            <Link href="#connect" className="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-full font-medium text-text-primary border border-border-subtle bg-white hover:border-text-primary/30 transition-colors">
               Add to your AI agent <ArrowRight className="w-4 h-4" />
             </Link>
             <Link href="/pricing" className="inline-flex items-center justify-center px-6 h-12 rounded-full font-medium text-text-primary border border-border-subtle bg-white hover:border-text-primary/30 transition-colors">
               Plans from $1
             </Link>
           </div>
+          <p className="mt-4 text-sm text-text-secondary">{earlyAccess.heroNote}</p>
         </div>
       </section>
 
@@ -103,6 +109,7 @@ export default function HomePage() {
             <p className="text-lg text-text-secondary mt-4">Cancel any time.</p>
           </div>
           <Plans />
+          <EarlyAccessPrompt />
         </div>
       </section>
     </>
