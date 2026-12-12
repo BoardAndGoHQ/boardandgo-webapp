@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Plans } from '@/components/plans';
 import { Connect } from '@/components/connect';
+import { EarlyAccessPrompt } from '@/components/early-access-prompt';
 
 export const metadata: Metadata = {
   title: 'Pricing',
@@ -29,6 +30,7 @@ export default function PricingPage() {
       <section className="pb-8">
         <div className="max-w-6xl mx-auto px-5">
           <Plans />
+          <EarlyAccessPrompt />
         </div>
       </section>
       <Connect />
