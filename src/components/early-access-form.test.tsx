@@ -140,9 +140,9 @@ describe('EarlyAccessForm', () => {
     await fillValid(user);
     await user.click(screen.getByRole('button', { name: 'Request early access' }));
 
-    const link = screen.getByRole('link', { name: 'Email contact@boardandgo.com' });
+    const link = screen.getByRole('link', { name: 'Email contact.boardandgo@gmail.com' });
     const href = decodeURIComponent(link.getAttribute('href') ?? '');
-    expect(href.startsWith('mailto:contact@boardandgo.com?')).toBe(true);
+    expect(href.startsWith('mailto:contact.boardandgo@gmail.com?')).toBe(true);
     expect(href).toContain('Email: ada@example.com');
     expect(href).toContain('UTM source: newsletter');
     expect(href).toContain('UTM medium: email');

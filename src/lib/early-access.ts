@@ -2,7 +2,6 @@
 // The page POSTs JSON to NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT, when that URL is set.
 
 import {
-  contact,
   earlyAccess,
   earlyAccessPlatforms,
   flyFrequencyOptions,
@@ -188,7 +187,7 @@ export function buildEarlyAccessMailto(payload: EarlyAccessPayload): string {
     `Submitted at: ${payload.submittedAt}`,
   ].join('\n');
 
-  return `mailto:${contact.general}?subject=${encodeURIComponent('BoardAndGo early access')}&body=${encodeURIComponent(body)}`;
+  return `mailto:${earlyAccess.fallbackEmail}?subject=${encodeURIComponent('BoardAndGo early access')}&body=${encodeURIComponent(body)}`;
 }
 
 export function assessEarlyAccess(input: {

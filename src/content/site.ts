@@ -188,6 +188,7 @@ export const earlyAccess = {
   successBody: 'We will email you when a place opens.',
   errorMessage: 'We could not send that. Please try again, or email contact@boardandgo.com.',
   fallbackTitle: 'Email us to join the list',
+  fallbackEmail: 'contact.boardandgo@gmail.com',
   fallbackBody:
     'This form is not connected to the signup server yet. Email us and we will add you. Your answers are already filled in.',
   editAnswers: 'Edit answers',

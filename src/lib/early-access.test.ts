@@ -193,7 +193,7 @@ describe('assessEarlyAccess', () => {
       expect(result.status).toBe('fallback');
       if (result.status !== 'fallback') continue;
       const href = decodeURIComponent(result.mailto);
-      expect(href.startsWith('mailto:contact@boardandgo.com?subject=BoardAndGo early access&body=')).toBe(true);
+      expect(href.startsWith('mailto:contact.boardandgo@gmail.com?subject=BoardAndGo early access&body=')).toBe(true);
       expect(href).toContain('Email: ada@example.com');
       expect(href).toContain('AI platforms: ChatGPT, Grok');
       expect(href).toContain('How often I fly: a few times a year');
