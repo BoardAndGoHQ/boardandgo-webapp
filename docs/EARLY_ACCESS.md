@@ -92,7 +92,7 @@ For both origins:
   - `Access-Control-Allow-Methods: POST, OPTIONS`
   - `Access-Control-Allow-Headers: Content-Type`
   - `Vary: Origin`
-- Use a non-2xx status when the signup is not saved. The page shows a generic error and does not show your response body.
+- Use a non-2xx status when the signup is not saved. The page shows a generic error that asks the visitor to email contact.boardandgo@gmail.com, and it does not show your response body.
 
 The page does not retry. The visitor can submit again.
 

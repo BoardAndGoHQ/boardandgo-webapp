@@ -173,7 +173,7 @@ describe('EarlyAccessForm', () => {
     await fillValid(user);
     await user.click(screen.getByRole('button', { name: 'Request early access' }));
 
-    expect(screen.getByRole('alert')).toHaveTextContent('We could not send that. Please try again, or email contact@boardandgo.com.');
+    expect(screen.getByRole('alert')).toHaveTextContent('We could not send that. Please try again, or email contact.boardandgo@gmail.com.');
     expect(screen.getByLabelText('Email')).toHaveValue('Ada@Example.com');
 
     const offline = vi.fn<typeof fetch>(async () => {
@@ -189,7 +189,7 @@ describe('EarlyAccessForm', () => {
       />,
     );
     await user.click(screen.getByRole('button', { name: 'Request early access' }));
-    expect(screen.getByRole('alert')).toHaveTextContent('We could not send that. Please try again, or email contact@boardandgo.com.');
+    expect(screen.getByRole('alert')).toHaveTextContent('We could not send that. Please try again, or email contact.boardandgo@gmail.com.');
     expect(offline).toHaveBeenCalledTimes(1);
   });
 });
