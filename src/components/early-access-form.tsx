@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent, type RefObject } from 'react';
-import { contact, earlyAccess, earlyAccessPlatforms, flyFrequencyOptions, wouldPayOptions } from '@/content/site';
+import { earlyAccess, earlyAccessPlatforms, flyFrequencyOptions, wouldPayOptions } from '@/content/site';
 import {
   EARLY_ACCESS_QUESTION_MAX,
   assessEarlyAccess,
@@ -172,7 +172,7 @@ export function EarlyAccessForm({ endpoint: endpointProp, search: searchProp, re
           href={status.mailto}
           className="mt-6 inline-flex items-center justify-center bg-text-primary text-white px-6 h-12 rounded-full font-medium hover:bg-black transition-colors"
         >
-          Email {contact.general}
+          Email {earlyAccess.fallbackEmail}
         </a>
         <button
           type="button"

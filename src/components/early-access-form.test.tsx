@@ -140,9 +140,9 @@ describe('EarlyAccessForm', () => {
     await fillValid(user);
     await user.click(screen.getByRole('button', { name: 'Request early access' }));
 
-    const link = screen.getByRole('link', { name: 'Email contact@boardandgo.com' });
+    const link = screen.getByRole('link', { name: 'Email contact.boardandgo@gmail.com' });
     const href = decodeURIComponent(link.getAttribute('href') ?? '');
-    expect(href.startsWith('mailto:contact@boardandgo.com?')).toBe(true);
+    expect(href.startsWith('mailto:contact.boardandgo@gmail.com?')).toBe(true);
     expect(href).toContain('Email: ada@example.com');
     expect(href).toContain('UTM source: newsletter');
     expect(href).toContain('UTM medium: email');
@@ -173,7 +173,7 @@ describe('EarlyAccessForm', () => {
     await fillValid(user);
     await user.click(screen.getByRole('button', { name: 'Request early access' }));
 
-    expect(screen.getByRole('alert')).toHaveTextContent('We could not send that. Please try again, or email contact@boardandgo.com.');
+    expect(screen.getByRole('alert')).toHaveTextContent('We could not send that. Please try again, or email contact.boardandgo@gmail.com.');
     expect(screen.getByLabelText('Email')).toHaveValue('Ada@Example.com');
 
     const offline = vi.fn<typeof fetch>(async () => {
@@ -189,7 +189,7 @@ describe('EarlyAccessForm', () => {
       />,
     );
     await user.click(screen.getByRole('button', { name: 'Request early access' }));
-    expect(screen.getByRole('alert')).toHaveTextContent('We could not send that. Please try again, or email contact@boardandgo.com.');
+    expect(screen.getByRole('alert')).toHaveTextContent('We could not send that. Please try again, or email contact.boardandgo@gmail.com.');
     expect(offline).toHaveBeenCalledTimes(1);
   });
 });

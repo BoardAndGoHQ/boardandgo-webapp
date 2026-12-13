@@ -2,7 +2,7 @@
 
 The marketing site does not store signups. When someone submits the form on `/early-access`, their browser sends the answers to an endpoint you host.
 
-If that endpoint is not configured, the page does not crash. It asks the visitor to email contact@boardandgo.com, with their answers filled in.
+If that endpoint is not configured, the page does not crash. It asks the visitor to email contact.boardandgo@gmail.com, with their answers filled in.
 
 ## Environment variable
 
@@ -92,7 +92,7 @@ For both origins:
   - `Access-Control-Allow-Methods: POST, OPTIONS`
   - `Access-Control-Allow-Headers: Content-Type`
   - `Vary: Origin`
-- Use a non-2xx status when the signup is not saved. The page shows a generic error and does not show your response body.
+- Use a non-2xx status when the signup is not saved. The page shows a generic error that asks the visitor to email contact.boardandgo@gmail.com, and it does not show your response body.
 
 The page does not retry. The visitor can submit again.
 
