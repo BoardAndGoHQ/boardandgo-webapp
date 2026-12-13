@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import type { UserEvent } from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EarlyAccessForm } from '@/components/early-access-form';
+import { earlyAccess } from '@/content/site';
 
 const endpoint = 'https://signup.example/early-access';
 const submittedAt = '2026-04-02T15:04:00.000Z';
@@ -126,7 +127,7 @@ describe('EarlyAccessForm', () => {
     });
   });
 
-  it('offers a prefilled mailto when the endpoint env var is missing', async () => {
+  it('offers a prefilled mailto when the endpoint env var is set to an empty string', async () => {
     vi.stubEnv('NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT', '');
     const user = userEvent.setup();
     const fetchImpl = vi.fn<typeof fetch>();
@@ -162,6 +163,18 @@ describe('EarlyAccessForm', () => {
     await user.click(screen.getByRole('button', { name: 'Request early access' }));
 
     expect(fetchImpl).toHaveBeenCalledWith('https://signup.example/from-env', expect.objectContaining({ method: 'POST' }));
+    expect(screen.getByRole('heading', { name: 'You are on the list' })).toBeInTheDocument();
+  });
+
+  it('posts to the built-in endpoint when the env var is not set', async () => {
+    vi.stubEnv('NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT', undefined);
+    const user = userEvent.setup();
+    const { fetchImpl } = renderForm({ endpoint: undefined });
+
+    await fillValid(user);
+    await user.click(screen.getByRole('button', { name: 'Request early access' }));
+
+    expect(fetchImpl).toHaveBeenCalledWith(earlyAccess.endpoint, expect.objectContaining({ method: 'POST' }));
     expect(screen.getByRole('heading', { name: 'You are on the list' })).toBeInTheDocument();
   });
 

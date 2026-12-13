@@ -1,35 +1,28 @@
 # Early access signups
 
-The marketing site does not store signups. When someone submits the form on `/early-access`, their browser sends the answers to an endpoint you host.
+Signups from `/early-access` are saved in a Neon Postgres database (project `boardandgo`, table `signups`).
 
-If that endpoint is not configured, the page does not crash. It asks the visitor to email contact.boardandgo@gmail.com, with their answers filled in.
+The browser posts the answers to a Cloudflare Worker, `https://early-access.boardandgo.workers.dev/early-access`. The Worker's source is in `workers/early-access/index.js`. It checks the body, rate-limits by hashed IP (10 per hour), and upserts by email, so a repeat signup updates the row instead of adding a duplicate.
 
-## Environment variable
+## Reading signups
 
-Name: `NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT`
+Open the Neon console, project `boardandgo`, SQL Editor:
 
-Value: the full URL of your signup endpoint, for example `https://api.example.com/early-access`.
+```sql
+SELECT created_at, email, platforms, fly_frequency, would_pay, question, ref, utm_source
+FROM signups ORDER BY created_at DESC;
+```
 
-Use an `https://` URL on another host. This Next.js app has no signup API of its own.
+## Worker secrets
 
-### Locally
+Set on the Worker in Cloudflare (Workers & Pages, early-access, Settings, Variables and Secrets). They are never in this repo.
 
-1. Copy `.env.example` to `.env.local`.
-2. Set `NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT` to your URL.
-3. Restart `npm run dev`.
+- `DATABASE_URL`: connection string for the `signup_writer` role. That role can only SELECT, INSERT and UPDATE on `signups`.
+- `IP_SALT`: random string used to hash client IPs.
 
-Leave the value blank to try the email fallback.
+## Changing the endpoint
 
-### On Vercel
-
-This variable is public. Next.js copies it into the browser bundle when the site is built. Changing it does nothing until the site is built again.
-
-1. Open the Vercel project for this site.
-2. Go to Settings, then Environment Variables.
-3. Add `NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT`.
-4. Paste the full endpoint URL.
-5. Apply it to Production. Add Preview only if preview deployments should send real signups.
-6. Redeploy. In Deployments, open the latest production deployment and choose Redeploy. A running deployment will keep the previous value until that rebuild finishes.
+The URL above is the default in `src/content/site.ts` (`earlyAccess.endpoint`). `NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT` overrides it when set. Set it to an empty string to turn sending off and show the email fallback (contact.boardandgo@gmail.com) instead. It is baked in at build time, so redeploy after changing it.
 
 ## What the browser sends
 
@@ -79,7 +72,7 @@ Links on the homepage and pricing page keep `ref`, `utm_source`, `utm_medium` an
 
 There is a hidden honeypot field in the form. If it is filled in, the page shows the success message and does not call you. You will not see that field in the JSON.
 
-## What your endpoint must do
+## What the endpoint does (contract for any replacement)
 
 The form is on `https://www.boardandgo.com` and `https://boardandgo.com`. Because the body is JSON, the browser sends a CORS preflight (`OPTIONS`) before the `POST`.
 

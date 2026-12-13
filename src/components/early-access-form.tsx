@@ -115,7 +115,7 @@ export function EarlyAccessForm({ endpoint: endpointProp, search: searchProp, re
       consent,
       honeypot,
     };
-    const configured = endpointProp !== undefined ? endpointProp : process.env.NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT;
+    const configured = endpointProp !== undefined ? endpointProp : (process.env.NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT ?? earlyAccess.endpoint);
     const assessment = assessEarlyAccess({
       values,
       search: searchProp ?? window.location.search,

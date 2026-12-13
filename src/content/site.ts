@@ -173,6 +173,8 @@ export type WouldPay = (typeof wouldPayOptions)[number]['value'];
 
 export const earlyAccess = {
   path: '/early-access',
+  /** Default signup endpoint (Cloudflare Worker in workers/early-access). NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT overrides it; set that to an empty string to force the email fallback. */
+  endpoint: 'https://early-access.boardandgo.workers.dev/early-access',
   cta: 'Get early access',
   heroNote: 'Opening to a small group first.',
   pricingBody: 'Want a place before it opens to everyone? Tell us how you fly and we will email you.',
