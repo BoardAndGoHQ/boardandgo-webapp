@@ -27,10 +27,16 @@ export function Connect() {
                     <span className="inline-flex items-center gap-1 font-medium text-accent-copper">
                       Add <ArrowUpRight className="w-4 h-4" />
                     </span>
+                  ) : p.howTo ? (
+                    <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden />
+                      Live
+                    </span>
                   ) : (
                     <span className="text-text-muted">Coming soon</span>
                   )}
                 </span>
+                {!live && p.howTo ? <span className="mt-3 block text-sm text-text-secondary">{p.howTo}</span> : null}
               </>
             );
             return live ? (
