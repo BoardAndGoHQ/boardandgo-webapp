@@ -32,13 +32,23 @@ export const platforms: Platform[] = [
     name: 'Claude',
     vendor: 'Anthropic',
     logo: '/logos/claude.svg',
-    // Live in the Anthropic plugin directory. Swap in the listing's share link when we have it.
-    href: '',
-    howTo: 'Search “BoardAndGo” in Claude’s Plugins',
+    // Live in the Anthropic plugin directory. The page explains how to add it.
+    href: '/connect/claude',
   },
   { id: 'gemini', name: 'Gemini', vendor: 'Google', logo: '/logos/gemini.svg', href: '' },
   { id: 'grok', name: 'Grok', vendor: 'xAI', logo: '/logos/grok.svg', href: '' },
 ];
+
+export const claudeConnect = {
+  path: '/connect/claude',
+  openUrl: 'https://claude.ai',
+  steps: [
+    { title: 'Open Plugins in Claude', body: 'In Claude on the web or the desktop app, go to Plugins.' },
+    { title: 'Search for BoardAndGo', body: 'Type “BoardAndGo” in the search box and open it.' },
+    { title: 'Add and connect', body: 'Click Add, then Connect. Sign in and pick a plan when asked.' },
+    { title: 'Ask about any flight', body: 'Try “Is BA117 on time, and when should I leave?” Claude uses BoardAndGo on its own.' },
+  ],
+};
 
 export const comingSoon = [
   { id: 'whatsapp', name: 'WhatsApp', logo: '/logos/whatsapp.svg' },
