@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { platforms, comingSoon } from '@/content/site';
 
@@ -24,8 +25,9 @@ export function Connect() {
                 <span className="mt-1 flex items-center justify-between text-sm">
                   <span className="text-text-muted">{p.vendor}</span>
                   {live ? (
-                    <span className="inline-flex items-center gap-1 font-medium text-accent-copper">
-                      Add <ArrowUpRight className="w-4 h-4" />
+                    <span className="inline-flex items-center gap-1.5 font-medium text-accent-copper">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden />
+                      Add now <ArrowUpRight className="w-4 h-4" />
                     </span>
                   ) : p.howTo ? (
                     <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
@@ -39,8 +41,16 @@ export function Connect() {
                 {!live && p.howTo ? <span className="mt-3 block text-sm text-text-secondary">{p.howTo}</span> : null}
               </>
             );
+            const card = 'rounded-3xl bg-white border border-border-subtle p-6 hover:border-text-primary/30 transition-colors';
+            if (live && p.href.startsWith('/')) {
+              return (
+                <Link key={p.id} href={p.href} className={card}>
+                  {inner}
+                </Link>
+              );
+            }
             return live ? (
-              <a key={p.id} href={p.href} target="_blank" rel="noopener noreferrer" className="rounded-3xl bg-white border border-border-subtle p-6 hover:border-text-primary/30 transition-colors">
+              <a key={p.id} href={p.href} target="_blank" rel="noopener noreferrer" className={card}>
                 {inner}
               </a>
             ) : (
