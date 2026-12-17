@@ -13,7 +13,10 @@ export type Platform = {
   name: string;
   vendor: string;
   logo: string;
+  /** Direct install link. When set, the card links here. */
   href: string;
+  /** Set when the app is live but has no direct link: shown on the card instead of "Coming soon". */
+  howTo?: string;
 };
 
 export const platforms: Platform[] = [
@@ -29,7 +32,9 @@ export const platforms: Platform[] = [
     name: 'Claude',
     vendor: 'Anthropic',
     logo: '/logos/claude.svg',
+    // Live in the Anthropic plugin directory. Swap in the listing's share link when we have it.
     href: '',
+    howTo: 'Search “BoardAndGo” in Claude’s Plugins',
   },
   { id: 'gemini', name: 'Gemini', vendor: 'Google', logo: '/logos/gemini.svg', href: '' },
   { id: 'grok', name: 'Grok', vendor: 'xAI', logo: '/logos/grok.svg', href: '' },
